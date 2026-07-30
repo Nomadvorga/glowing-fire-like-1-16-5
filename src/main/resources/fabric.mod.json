@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "glowingfirelike1165",
+	"version": "${version}",
+	"name": "Glowing Fire Like 1.16.5",
+	"description": "Ports the combined entity-and-fire outline mask and legacy 1.16.5 outline post-processing pipeline to Minecraft 1.21.4.",
+	"authors": [
+		"Nomadvorga"
+	],
+	"contact": {
+		"sources": "https://example.invalid/glowing-fire-like-1-16-5"
+	},
+	"license": "ARR",
+	"icon": "assets/glowingfirelike1165/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.vorga.glowingfirelike1165.client.GlowingFireLike1165Client"
+		],
+		"modmenu": [
+			"dev.vorga.glowingfirelike1165.client.GlowingFireLike1165ModMenu"
+		]
+	},
+	"mixins": [
+		{
+			"config": "glowingfirelike1165.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"fabric-api": "*",
+		"minecraft": "~1.21.4",
+		"java": ">=21"
+	}
+}

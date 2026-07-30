@@ -1,0 +1,59 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "program": "glowingfirelike1165:post/legacy_entity_sobel",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "glowingfirelike1165:fire_outline_mask"
+                }
+            ],
+            "output": "swap"
+        },
+        {
+            "program": "glowingfirelike1165:post/legacy_entity_blur",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                }
+            ],
+            "output": "glowingfirelike1165:fire_outline_mask",
+            "uniforms": [
+                {
+                    "name": "BlurDir",
+                    "values": [ 1.0, 0.0 ]
+                }
+            ]
+        },
+        {
+            "program": "glowingfirelike1165:post/legacy_entity_blur",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "glowingfirelike1165:fire_outline_mask"
+                }
+            ],
+            "output": "swap",
+            "uniforms": [
+                {
+                    "name": "BlurDir",
+                    "values": [ 0.0, 1.0 ]
+                }
+            ]
+        },
+        {
+            "program": "glowingfirelike1165:post/fire_blit",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                }
+            ],
+            "output": "glowingfirelike1165:fire_outline_mask"
+        }
+    ]
+}
