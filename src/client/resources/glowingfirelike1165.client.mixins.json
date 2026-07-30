@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "dev.vorga.glowingfirelike1165.client.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"EntityRenderDispatcherMixin",
+		"FramebufferInvoker",
+		"GameRendererMixin",
+		"OutlineVertexConsumerProviderAccessor",
+		"OutlineVertexConsumerProviderMixin",
+		"WorldRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
